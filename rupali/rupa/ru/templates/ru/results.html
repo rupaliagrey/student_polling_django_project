@@ -1,0 +1,22 @@
+{% extends 'ru/base.html' %}
+{% block title %}Results{% endblock %}
+{% block content %}
+{% load static %}
+
+<div class="container mt-4">
+    <h2>Results for: {{ question.question_text }}</h2>
+    <ul class="list-group mt-3">
+        {% for choice in question.choices.all %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                {{ choice.choice_text }}
+                <span class="badge bg-primary rounded-pill">{{ choice.votes }}</span>
+            </li>
+        {% empty %}
+            <li class="list-group-item">No choices available for this question.</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'ru:index' %}" class="btn btn-secondary mt-3">Back to Polls</a>
+</div>
+
+{% endblock %}

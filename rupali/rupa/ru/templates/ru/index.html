@@ -1,0 +1,29 @@
+{% extends 'ru/base.html' %}
+{% block title %}Voting App{% endblock %}
+{% block content %}
+{% load static %}
+
+<div class="container mt-4">
+  <h2>Welcome, {{ user.username }}! Cast Your Vote</h2>
+  <hr>
+  
+  {% if questions %}
+    {% for question in questions %}
+      <div class="card mb-3">
+        <div class="card-body">
+          <h5 class="card-title">{{ question.question_text }}</h5>
+          <ul class="list-group list-group-flush">
+            {% for choice in question.choices.all %}
+              <li class="list-group-item">{{ choice.choice_text }}</li>
+            {% endfor %}
+          </ul>
+          <a href="{% url 'ru:detail' question.id %}" class="btn btn-primary mt-2">Vote</a>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>No polls available.</p>
+  {% endif %}
+</div>
+
+{% endblock %}
